@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Отзывы - Азия{% endblock %}
+
+{% block content %}
+<section class="comments-section">
+    <h1>💬 Отзывы посетителей</h1>
+    <p class="section-desc">Что говорят о нас гости</p>
+
+    <div class="comments-list">
+        {% for comment in comments %}
+        <div class="comment-card">
+            <div class="comment-header">
+                <span class="comment-author">{{ comment.name }}</span>
+                <span class="comment-rating">{{ '⭐' * comment.rating }}</span>
+            </div>
+            <p class="comment-text">{{ comment.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('contacts') }}" class="btn">Оставить отзыв ✍️</a>
+</section>
+{% endblock %}

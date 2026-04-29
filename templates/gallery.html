@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Галерея - Азия{% endblock %}
+
+{% block content %}
+<section class="gallery-section">
+    <h1>📸 Галерея Азии</h1>
+    <p class="section-desc">Символы и образы великой Азии</p>
+
+    <div class="gallery-grid">
+        {% for image in images %}
+        <div class="gallery-item">
+            <div class="gallery-emoji">{{ image.emoji }}</div>
+            <h3>{{ image.title }}</h3>
+            <p class="gallery-country">{{ image.country }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

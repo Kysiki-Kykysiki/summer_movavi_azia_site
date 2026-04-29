@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Кухня - Азия{% endblock %}
+
+{% block content %}
+<section class="kitchen-section">
+    <h1>🍜 Кухня Азии</h1>
+    <p class="section-desc">Попробуйте лучшие блюда азиатской кухни</p>
+
+    <form class="search-form" method="GET">
+        <input type="text" name="search" placeholder="Поиск блюда или страны..." value="{{ search }}">
+        <button type="submit" class="btn">Найти</button>
+        {% if search %}
+        <a href="{{ url_for('kitchen') }}" class="btn btn-secondary">Сбросить</a>
+        {% endif %}
+    </form>
+
+    {% if dishes %}
+    <div class="cards-grid">
+        {% for dish in dishes %}
+        <div class="card dish-card">
+            <div class="dish-emoji">{{ dish.image }}</div>
+            <h3>{{ dish.name }}</h3>
+            <p class="country-origin">{{ dish.country }}</p>
+            <p class="description">{{ dish.description }}</p>
+            <p class="price">{{ dish.price }} ₽</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-results">По вашему запросу ничего не найдено 😔</p>
+    {% endif %}
+</section>
+{% endblock %}

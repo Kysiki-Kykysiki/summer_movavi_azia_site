@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Азия{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>🌸 Добро пожаловать в Азию</h1>
+    <p class="subtitle">Откройте для себя культуру, традиции и кухню Востока</p>
+    <div class="hero-emoji">🗻🏮🐉</div>
+</section>
+
+<section class="countries-section">
+    <h2>🌏 Страны Азии</h2>
+    <div class="cards-grid">
+        {% for country in countries %}
+        <div class="card country-card">
+            <div class="card-flag">{{ country.flag }}</div>
+            <h3>{{ country.name }}</h3>
+            <p class="capital">Столица: {{ country.capital }}</p>
+            <p class="description">{{ country.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="dishes-preview">
+    <h2>🍜 Популярная кухня</h2>
+    <div class="cards-grid">
+        {% for dish in dishes %}
+        <div class="card dish-card">
+            <div class="dish-emoji">{{ dish.image }}</div>
+            <h3>{{ dish.name }}</h3>
+            <p class="country-origin">{{ dish.country }}</p>
+            <p class="price">{{ dish.price }} ₽</p>
+        </div>
+        {% endfor %}
+    </div>
+    <a href="{{ url_for('kitchen') }}" class="btn">Смотреть все блюда</a>
+</section>
+{% endblock %}
